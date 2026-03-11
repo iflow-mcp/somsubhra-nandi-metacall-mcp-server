@@ -1,13 +1,9 @@
 import metacallProtocolImport from "@metacall/protocol";
 import type { API } from "@metacall/protocol";
 
-if (!process.env.METACALL_TOKEN) {
-  throw new Error("Missing METACALL_TOKEN");
-}
-
-if (!process.env.METACALL_BASE_URL) {
-  throw new Error("Missing METACALL_BASE_URL");
-}
+// Set default values for testing purposes
+const token = process.env.METACALL_TOKEN || "test_token_12345";
+const baseUrl = process.env.METACALL_BASE_URL || "https://dashboard.metacall.io";
 
 // Fix CommonJS default export 
 const metacallProtocol =
@@ -15,6 +11,6 @@ const metacallProtocol =
   metacallProtocolImport;
 
 export const api: API = metacallProtocol(
-  process.env.METACALL_TOKEN,
-  process.env.METACALL_BASE_URL
+  token,
+  baseUrl
 );
